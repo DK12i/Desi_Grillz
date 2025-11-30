@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desi Grillz - Authentic Pakistani Cuisine</title>
+    <!-- Load Tailwind CSS for professional styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#E36414', /* Desi Grillz Orange */
+                        'secondary': '#fb923c', /* Lighter accent */
+                        'background': '#000000', /* Deep Black */
+                        'card-bg': '#1a1a1a', /* Dark Gray for Cards */
+                        'text-light': '#f3f4f6',
+                        'text-muted': '#a3a3a3',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- CSS (Internal Style Block) -->
+    <style>
+        /* Global base styling */
+        body {
+            background-color: #000000;
+            color: #f3f4f6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Inter', sans-serif;
+        }
+        .container {
+            max-width: 1400px;
+        }
+        .btn-primary {
+            background-color: #E36414;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 10px rgba(227, 100, 20, 0.4);
+        }
+        .btn-primary:hover {
+            background-color: #d1560f;
+            box-shadow: 0 6px 15px rgba(227, 100, 20, 0.6);
+        }
+        .input-field {
+            background-color: #333;
+            border: 1px solid #444;
+            color: #fff;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            width: 100%;
+            transition: border-color 0.2s;
+        }
+        .input-field:focus {
+            border-color: #E36414;
+            outline: none;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            color: #f3f4f6;
+            letter-spacing: -0.05em;
+        }
+        /* Style for the food item images */
+        .food-img-style {
+            height: 250px;
+            object-fit: cover;
+            width: 100%;
+            border-radius: 0.75rem;
+            border: 1px solid #222;
+        }
+        /* Mobile Navbar adjustments */
+        @media (max-width: 640px) {
+            .nav-link span {
+                display: none !important;
+            }
+            #nav-menu {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 bg-background/95 backdrop-blur-sm shadow-xl shadow-black/50 border-b border-gray-800">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo area -->
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center shadow-lg">
+                    <i data-lucide="flame" class="w-6 h-6 text-white"></i>
+                </div>
+                <h1 class="text-2xl font-extrabold">
+                    Desi Grillz
+                    <span class="block text-xs font-medium text-text-muted">Authentic Pakistani Cuisine</span>
+                </h1>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="flex space-x-6 text-text-light font-medium" id="nav-menu">
+                <a href="#home" data-page="home" class="nav-link flex items-center space-x-1 p-2 rounded-full hover:bg-card-bg transition text-primary font-bold">
+                    <i data-lucide="home" class="w-5 h-5"></i>
+                    <span class="hidden sm:inline">Home</span>
+                </a>
+                <a href="#menu" data-page="menu" class="nav-link flex items-center space-x-1 p-2 rounded-full hover:bg-card-bg transition">
+                    <i data-lucide="book-open-text" class="w-5 h-5"></i>
+                    <span class="hidden sm:inline">Menu</span>
+                </a>
+                <a href="#cart" data-page="cart" class="nav-link flex items-center space-x-1 p-2 rounded-full hover:bg-card-bg transition relative">
+                    <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                    <span class="hidden sm:inline">Cart</span>
+                    <!-- Hides badge when count is 0, shows only when items are added -->
+                    <span id="cart-item-count" class="absolute -top-1 -right-1 sm:right-0 inline-flex items-center justify-center h-5 w-5 rounded-full bg-red-600 text-xs font-bold text-white leading-none hidden">0</span>
+                </a>
+                <a href="#reservations" data-page="reservations" class="nav-link flex items-center space-x-1 p-2 rounded-full hover:bg-card-bg transition">
+                    <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                    <span class="hidden sm:inline">Reservations</span>
+                </a>
+                <a href="#contact" data-page="contact" class="nav-link flex items-center space-x-1 p-2 rounded-full hover:bg-card-bg transition">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                    <span class="hidden sm:inline">Contact</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area (Dedicated Sections / "Pages") -->
+    <main class="flex-grow">
+        <div class="container mx-auto px-4 py-8">
+
+            <!-- 1. HOME SECTION -->
+            <section id="page-home" class="page-content block">
+                <div class="flex flex-col items-start justify-center min-h-[60vh] py-16 bg-card-bg rounded-xl p-8 shadow-2xl">
+                    <h2 class="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight">
+                        Rich Pakistani BBQ & Cuisine
+                    </h2>
+                    <p class="text-xl md:text-2xl text-text-muted max-w-4xl mb-12">
+                        Experience the rich and vibrant flavors of traditional Pakistani cuisine, from slow-cooked curries to sizzling tandoori delights.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="changePage('reservations')" class="btn-primary flex items-center space-x-2">
+                            <i data-lucide="calendar" class="w-5 h-5"></i>
+                            <span>Book a Table</span>
+                        </button>
+                        <button onclick="changePage('menu')" class="btn-primary bg-transparent border-2 border-primary text-primary hover:bg-primary hover:text-white flex items-center space-x-2 shadow-none hover:shadow-lg">
+                            <i data-lucide="utensils" class="w-5 h-5"></i>
+                            <span>Order Online</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Featured Items -->
+                <h3 class="section-title pt-16 text-primary">Signature Dishes</h3>
+                <p class="text-center text-text-muted mb-12">Our most loved Pakistani classics, guaranteed to satisfy your cravings.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Featured Item 1: Chicken Karahi (PLACEHOLDER IMAGE) -->
+                    <div class="bg-card-bg rounded-xl shadow-2xl hover:shadow-primary/50 transition duration-300 overflow-hidden">
+                        <img src="Menu/Chicken_Karahi.png" class="food-img-style" alt="Chicken Karahi" onerror="this.onerror=null; this.src='https://placehold.co/600x400/1a1a1a/f3f4f6?text=REPLACE+ME';">
+                        <div class="p-4">
+                            <span class="text-primary text-sm font-semibold">Staple</span>
+                            <h4 class="text-xl font-bold mt-1">Chicken Karahi</h4>
+                            <p class="text-text-muted text-sm mt-2 line-clamp-2">Wok-cooked chicken with tomatoes, green chilies, and ginger.</p>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-xl font-bold text-primary">₹650</span>
+                                <button onclick="addToCart({id: 'CK001', name: 'Chicken Karahi', price: 650, img: './images/chicken-karahi.jpg'})" class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-secondary transition">
+                                    <i data-lucide="plus" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Featured Item 2: Beef Biryani (PLACEHOLDER IMAGE) -->
+                    <div class="bg-card-bg rounded-xl shadow-2xl hover:shadow-primary/50 transition duration-300 overflow-hidden">
+                        <img src="Menu/Beef_Biryani.png" class="food-img-style" alt="Beef Biryani" onerror="this.onerror=null; this.src='https://placehold.co/600x400/1a1a1a/f3f4f6?text=REPLACE+ME';">
+                        <div class="p-4">
+                            <span class="text-primary text-sm font-semibold">Karachi Favorite</span>
+                            <h4 class="text-xl font-bold mt-1">Beef Biryani</h4>
+                            <p class="text-text-muted text-sm mt-2 line-clamp-2">Aromatic rice layered with succulent beef pieces and spices.</p>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-xl font-bold text-primary">₹750</span>
+                                <button onclick="addToCart({id: 'BB002', name: 'Beef Biryani', price: 750, img: './images/beef-biryani.jpg'})" class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-secondary transition">
+                                    <i data-lucide="plus" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Featured Item 3: Chapli Kebab (PLACEHOLDER IMAGE) -->
+                    <div class="bg-card-bg rounded-xl shadow-2xl hover:shadow-primary/50 transition duration-300 overflow-hidden">
+                        <img src="Menu/chapli_kebab.png" class="food-img-style" alt="Chapli Kebab" onerror="this.onerror=null; this.src='https://placehold.co/600x400/1a1a1a/f3f4f6?text=REPLACE+ME';">
+                        <div class="p-4">
+                            <span class="text-primary text-sm font-semibold">BBQ Special</span>
+                            <h4 class="text-xl font-bold mt-1">Chapli Kebab</h4>
+                            <p class="text-text-muted text-sm mt-2 line-clamp-2">Spicy, flattened mince meat patties, pan-fried to crispy perfection.</p>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-xl font-bold text-primary">₹599</span>
+                                <button onclick="addToCart({id: 'CP003', name: 'Chapli Kebab', price: 599, img: './images/chapli-kebab.jpg'})" class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-secondary transition">
+                                    <i data-lucide="plus" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                     <!-- Featured Item 4: Garlic Naan (PLACEHOLDER IMAGE) -->
+                    <div class="bg-card-bg rounded-xl shadow-2xl hover:shadow-primary/50 transition duration-300 overflow-hidden">
+                        <img src="Menu/Garlic_Naan.png" class="food-img-style" alt="Garlic Naan" onerror="this.onerror=null; this.src='https://placehold.co/600x400/1a1a1a/f3f4f6?text=REPLACE+ME';">
+                        <div class="p-4">
+                            <span class="text-primary text-sm font-semibold">Breads</span>
+                            <h4 class="text-xl font-bold mt-1">Garlic Naan</h4>
+                            <p class="text-text-muted text-sm mt-2 line-clamp-2">Soft, fluffy flatbread baked in the tandoor with fresh garlic.</p>
+                            <div class="flex justify-between items-center mt-4">
+                                <span class="text-xl font-bold text-primary">₹120</span>
+                                <button onclick="addToCart({id: 'GN001', name: 'Garlic Naan', price: 120, img: './images/garlic-naan.jpg'})" class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-secondary transition">
+                                    <i data-lucide="plus" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. MENU SECTION (The "Order Online" page) -->
+            <section id="page-menu" class="page-content hidden">
+                <h2 class="section-title text-primary">Our Full Menu</h2>
+                <p class="text-center text-text-muted mb-10">Select your dishes and add them to your cart for home delivery.</p>
+
+                <div id="menu-container" class="space-y-12">
+                    <!-- Menu categories will be injected here by JavaScript -->
+                </div>
+            </section>
+
+            <!-- 3. CART SECTION -->
+            <section id="page-cart" class="page-content hidden">
+                <h2 class="section-title text-primary">Your Order Cart</h2>
+                <p class="text-center text-text-muted mb-10">Finalize your items and proceed to checkout.</p>
+
+                <div class="max-w-4xl mx-auto">
+                    <!-- Cart Items List -->
+                    <div id="cart-items-list" class="space-y-4 mb-8 bg-card-bg p-6 rounded-xl shadow-2xl min-h-32 flex flex-col justify-center items-center">
+                        <p class="text-text-muted">Your cart is empty. Start adding some delicious food!</p>
+                    </div>
+
+                    <!-- Cart Summary & Checkout -->
+                    <div id="cart-summary" class="bg-card-bg p-6 rounded-xl shadow-2xl space-y-4">
+                        <div class="flex justify-between text-xl font-semibold">
+                            <span>Subtotal:</span>
+                            <span id="cart-subtotal">₹0.00</span>
+                        </div>
+                        <div class="flex justify-between text-xl font-semibold">
+                            <span>Delivery Fee:</span>
+                            <span id="cart-delivery-fee">₹50.00</span>
+                        </div>
+                        <div class="border-t border-gray-700 pt-4 flex justify-between text-2xl font-bold text-primary">
+                            <span>Total:</span>
+                            <span id="cart-total">₹50.00</span>
+                        </div>
+                        <button onclick="placeOrder()" id="place-order-btn" class="w-full btn-primary text-lg mt-4 disabled:opacity-50" disabled>
+                            <i data-lucide="send" class="w-5 h-5 inline mr-2"></i>
+                            Place Order for Home Delivery
+                        </button>
+                         <p class="text-center text-sm text-text-muted pt-2">Your User ID is displayed during the order process.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. RESERVATIONS SECTION -->
+            <section id="page-reservations" class="page-content hidden">
+                <h2 class="section-title text-primary">Table Reservations</h2>
+                <p class="text-center text-text-muted mb-10">Book a table for an exquisite dining experience at our restaurant.</p>
+
+                <div class="max-w-2xl mx-auto bg-card-bg p-8 rounded-xl shadow-2xl space-y-6">
+                    <div>
+                        <label for="res-name" class="block text-text-light mb-2">Full Name</label>
+                        <input type="text" id="res-name" placeholder="John Doe" class="input-field">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="res-date" class="block text-text-light mb-2">Date</label>
+                            <input type="date" id="res-date" class="input-field">
+                        </div>
+                        <div>
+                            <label for="res-time" class="block text-text-light mb-2">Time</label>
+                            <input type="time" id="res-time" class="input-field">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="res-guests" class="block text-text-light mb-2">Number of Guests</label>
+                        <select id="res-guests" class="input-field">
+                            <option value="1">1 Person</option>
+                            <option value="2">2 People</option>
+                            <option value="3">3 People</option>
+                            <option value="4">4 People</option>
+                            <option value="5">5+ People</option>
+                        </select>
+                    </div>
+                    <button onclick="submitReservation()" class="w-full btn-primary text-lg">
+                        Confirm Reservation
+                    </button>
+                    <p id="reservation-message" class="text-center text-text-muted pt-4"></p>
+                </div>
+            </section>
+
+            <!-- 5. CONTACT SECTION -->
+            <section id="page-contact" class="page-content hidden">
+                <h2 class="section-title text-primary">Get In Touch</h2>
+                <p class="text-center text-text-muted mb-10">We'd love to hear from you! Contact us for catering, feedback, or inquiries.</p>
+
+                <div class="max-w-2xl mx-auto bg-card-bg p-8 rounded-xl shadow-2xl space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-center md:text-left">
+                        <div>
+                            <p class="text-primary font-bold text-xl mb-1">Address</p>
+                            <p class="text-text-light">123 Spice Route, Culinary City, Pakistan</p>
+                        </div>
+                        <div>
+                            <p class="text-primary font-bold text-xl mb-1">Phone</p>
+                            <p class="text-text-light">+92 3XX XXXXXXX</p>
+                        </div>
+                        <div>
+                            <p class="text-primary font-bold text-xl mb-1">Email</p>
+                            <p class="text-text-light">contact@desigrillz.com</p>
+                        </div>
+                        <div>
+                            <p class="text-primary font-bold text-xl mb-1">Hours</p>
+                            <p class="text-text-light">Mon-Sun: 11:00 AM - 11:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="pt-6 border-t border-gray-700">
+                        <h3 class="text-xl font-bold text-text-light mb-4">Send Us a Message</h3>
+                        <div><input type="text" placeholder="Your Name" class="input-field mb-4"></div>
+                        <div><input type="email" placeholder="Your Email" class="input-field mb-4"></div>
+                        <div><textarea placeholder="Your Message" rows="4" class="input-field"></textarea></div>
+                        <button class="w-full btn-primary text-lg">
+                            Submit Message
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading/Message Modal -->
+            <div id="modal-container" class="fixed inset-0 bg-black bg-opacity-70 z-[100] hidden items-center justify-center transition-opacity duration-300">
+                <div class="bg-card-bg p-8 rounded-xl shadow-2xl max-w-sm w-full text-center transform scale-95 transition-transform duration-300">
+                    <div id="modal-icon" class="mb-4">
+                        <i data-lucide="loader-circle" class="w-8 h-8 mx-auto animate-spin text-primary"></i>
+                    </div>
+                    <h3 id="modal-title" class="text-xl font-bold mb-2">Loading...</h3>
+                    <p id="modal-text" class="text-text-muted">Please wait while we process your request.</p>
+                    <button id="modal-close-btn" class="btn-primary mt-6 hidden">Close</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-card-bg mt-12 py-6 border-t border-gray-800">
+        <div class="container mx-auto px-4 text-center text-text-muted">
+            <p>&copy; <span id="current-year"></span> Desi Grillz. All rights reserved. | Experience the Authentic Tandoor.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript and Firebase Logic (Internal Script Block) -->
+    <script type="module">
+        // --- FIREBASE IMPORTS ---
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, addDoc, setDoc, updateDoc, onSnapshot, collection, deleteField } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Enable debug logging for Firestore
+        setLogLevel('Debug');
+
+        // --- GLOBAL VARIABLES (from Canvas environment) ---
+        // These variables are provided by the canvas execution environment.
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        // --- FIREBASE INITIALIZATION STATE ---
+        let app;
+        let db;
+        let auth;
+        let userId = null;
+        let isAuthReady = false;
+
+        // Helper to get the correct Firestore path for the user's private cart
+        const cartCollectionPath = () => `/artifacts/${appId}/users/${userId}/cart`;
+
+        // --- INITIAL DATA (The Menu - *** Image URLs set to placeholders ***) ---
+        // ACTION REQUIRED: You must update the 'img' property in these objects with your own image paths or URLs.
+        const PLACEHOLDER_IMG_URL = ''; // Recommended: create an 'images' folder
+        const PLACEHOLDER_ERROR_TEXT = 'https://placehold.co/600x400/1a1a1a/f3f4f6?text=REPLACE+ME';
+
+        const FULL_MENU_DATA = [
+            {
+                category: "Tandoori & Grills",
+                items: [
+                    // === PLACEHOLDER: Update './images/chicken-seekh-kebab.jpg' with your path ===
+                    { id: 'SCK001', name: 'Chicken Seekh Kebab', description: 'Minced chicken marinated in spices and grilled in tandoor.', price: 399, img: 'Menu/chicken_Seekh_kebab.png' },
+                    // === PLACEHOLDER: Update './images/chapli-kebab.jpg' with your path ===
+                    { id: 'CP003', name: 'Chapli Kebab', description: 'Spicy, flattened mince meat patties, pan-fried to crispy perfection.', price: 599, img: 'Menu/chapli_Kebab.png' },
+                    // === PLACEHOLDER: Update './images/malai-boti.jpg' with your path ===
+                    { id: 'TP003', name: 'Malai Boti', description: 'Creamy, mild chicken pieces grilled to a tender, smoky finish.', price: 650, img: 'Menu/Malai_Boti.png' }
+                ]
+            },
+            {
+                category: "Traditional Curries (Handi & Karahi)",
+                items: [
+                    // === PLACEHOLDER: Update './images/chicken-karahi.jpg' with your path ===
+                    { id: 'CK001', name: 'Chicken Karahi', description: 'Wok-cooked chicken with tomatoes, green chilies, and ginger, rich and spicy.', price: 650, img: 'Menu/chicken_karahi.png' },
+                    // === PLACEHOLDER: Update './images/nihari.jpg' with your path ===
+                    { id: 'NHR001', name: 'Nihari', description: 'Slow-cooked beef stew with a rich, velvety gravy, garnished with ginger and lemon.', price: 799, img: 'Menu/nihari.png' },
+                    // === PLACEHOLDER: Update './images/mutton-handi.jpg' with your path ===
+                    { id: 'MHN002', name: 'Mutton Handi', description: 'Tender mutton cooked in a clay pot with creamy, aromatic spices.', price: 899, img: 'Menu/mutton_handi.png' }
+                ]
+            },
+            {
+                category: "Rice & Biryanis",
+                items: [
+                    // === PLACEHOLDER: Update './images/beef-biryani.jpg' with your path ===
+                    { id: 'BB002', name: 'Beef Biryani', description: 'Aromatic basmati rice layered with succulent beef pieces and a blend of spices.', price: 750, img: 'Menu/beef_biryani.png' },
+                    // === PLACEHOLDER: Update './images/chicken-biryani.jpg' with your path ===
+                    { id: 'RB001', name: 'Chicken Biryani', description: 'The classic Pakistani dish, fragrant rice cooked with tender chicken.', price: 699, img: 'Menu/chicken_biryani.png' }
+                ]
+            },
+            {
+                category: "Breads (Roti & Naan)",
+                items: [
+                    // === PLACEHOLDER: Update './images/tandoori-roti.jpg' with your path ===
+                    { id: 'BR001', name: 'Tandoori Roti', description: 'Whole wheat bread cooked in the tandoor.', price: 90, img: 'Menu/tandoori_roti.png' },
+                    // === PLACEHOLDER: Update './images/garlic-naan.jpg' with your path ===
+                    { id: 'GN001', name: 'Garlic Naan', description: 'Soft, fluffy flatbread baked in the tandoor with fresh garlic.', price: 120, img: 'Menu/garlic_naan.png' },
+                    // === PLACEHOLDER: Update './images/kandhari-naan.jpg' with your path ===
+                    { id: 'KN001', name: 'Kandhari Naan', description: 'Sweet naan stuffed with nuts and dried fruits.', price: 150, img: 'Menu/kandhari_naan.png' }
+                ]
+            }
+        ];
+
+        // --- UI UTILITIES ---
+
+        const showModal = (title, text, isLoading = false, showClose = false) => {
+            const container = document.getElementById('modal-container');
+            const icon = document.getElementById('modal-icon');
+            const closeBtn = document.getElementById('modal-close-btn');
+
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-text').textContent = text;
+
+            icon.innerHTML = isLoading
+                ? '<i data-lucide="loader-circle" class="w-8 h-8 mx-auto animate-spin text-primary"></i>'
+                : (title.toLowerCase().includes('success') ? '<i data-lucide="check-circle" class="w-8 h-8 mx-auto text-green-500"></i>' : '<i data-lucide="alert-triangle" class="w-8 h-8 mx-auto text-red-500"></i>');
+
+            lucide.createIcons(); // Re-render icons after changing content
+
+            if (showClose) {
+                closeBtn.classList.remove('hidden');
+                closeBtn.onclick = hideModal;
+            } else {
+                closeBtn.classList.add('hidden');
+            }
+
+            container.classList.remove('hidden');
+            container.classList.add('flex');
+        };
+
+        const hideModal = () => {
+            const container = document.getElementById('modal-container');
+            container.classList.add('hidden');
+            container.classList.remove('flex');
+        };
+
+
+        // --- FIREBASE AND AUTH SETUP ---
+
+        const setupFirebase = async () => {
+            try {
+                if (Object.keys(firebaseConfig).length === 0) {
+                    console.error("Firebase configuration is missing.");
+                    showModal("Error", "Missing Firebase configuration. Cannot save data.", false, true);
+                    return;
+                }
+
+                app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                // Wait for authentication state to be determined
+                await new Promise((resolve) => {
+                    onAuthStateChanged(auth, async (user) => {
+                        if (user) {
+                            userId = user.uid;
+                        } else if (initialAuthToken) {
+                             // Try custom token sign-in first if token is available
+                             try {
+                                const cred = await signInWithCustomToken(auth, initialAuthToken);
+                                userId = cred.user.uid;
+                             } catch(error) {
+                                console.warn("Custom token failed, falling back to anonymous sign-in.", error);
+                                const anonCred = await signInAnonymously(auth);
+                                userId = anonCred.user.uid;
+                             }
+                        } else {
+                             // Sign in anonymously if no token is available
+                             const anonCred = await signInAnonymously(auth);
+                             userId = anonCred.user.uid;
+                        }
+                        isAuthReady = true;
+                        console.log("Firebase Auth Ready. User ID:", userId);
+                        resolve();
+                    });
+                });
+
+                // Start listeners only after auth is confirmed
+                startDataListeners();
+
+            } catch (error) {
+                console.error("Error setting up Firebase:", error);
+                showModal("Error", `Failed to connect to the database. ${error.message}`, false, true);
+            }
+        };
+
+        // --- CART/FIRESTORE LOGIC ---
+
+        let cartData = {}; // Local state for cart items
+
+        const startDataListeners = () => {
+            if (!isAuthReady || !userId) return;
+
+            // Listen to the user's cart document
+            const cartDocRef = doc(db, cartCollectionPath(), 'user_cart_data');
+
+            onSnapshot(cartDocRef, (docSnap) => {
+                if (docSnap.exists()) {
+                    // Firestore stores the map of items under the 'items' field
+                    cartData = docSnap.data().items || {};
+                } else {
+                    cartData = {};
+                }
+                renderCart();
+            }, (error) => {
+                console.error("Error listening to cart document:", error);
+                // Optionally show an error modal here if the listener fails frequently
+            });
+        };
+
+        const addToCart = async (item) => {
+            if (!isAuthReady || !userId) {
+                showModal("Wait", "Database connection is initializing. Please wait a moment.", true);
+                // Attempt to retry setup after a brief delay if it hasn't finished
+                if (auth && !isAuthReady) {
+                    setTimeout(setupFirebase, 1000);
+                }
+                return;
+            }
+
+            const cartDocRef = doc(db, cartCollectionPath(), 'user_cart_data');
+            const cartItemKey = item.id;
+
+            // Prepare the new or updated item object
+            const currentItem = cartData[cartItemKey] || { ...item, quantity: 0 };
+            currentItem.quantity += 1;
+
+            // Firestore requires the map path to be updated using merge: true
+            const updatePayload = {
+                items: {
+                    [cartItemKey]: currentItem
+                }
+            };
+
+            try {
+                await setDoc(cartDocRef, updatePayload, { merge: true });
+                showModal("Success!", `${item.name} added to your cart.`, false, false);
+                setTimeout(hideModal, 1000);
+            } catch (error) {
+                console.error("Error adding to cart:", error);
+                showModal("Error", `Could not add item to cart: ${error.message}`, false, true);
+            }
+        };
+
+        const updateCartItemQuantity = async (itemId, delta) => {
+            if (!isAuthReady || !userId) return;
+            const cartDocRef = doc(db, cartCollectionPath(), 'user_cart_data');
+            const currentItem = cartData[itemId];
+
+            if (!currentItem) return;
+
+            const newQuantity = currentItem.quantity + delta;
+
+            try {
+                if (newQuantity <= 0) {
+                    // Use deleteField to remove the item from the map
+                    await updateDoc(cartDocRef, {
+                        [`items.${itemId}`]: deleteField()
+                    });
+                } else {
+                    await updateDoc(cartDocRef, {
+                        [`items.${itemId}.quantity`]: newQuantity
+                    });
+                }
+            } catch (error) {
+                console.error("Error updating cart quantity:", error);
+                showModal("Error", `Could not update cart: ${error.message}`, false, true);
+            }
+        };
+
+        const removeItemFromCart = async (itemId) => {
+             if (!isAuthReady || !userId) return;
+             const cartDocRef = doc(db, cartCollectionPath(), 'user_cart_data');
+
+             try {
+                 await updateDoc(cartDocRef, {
+                     [`items.${itemId}`]: deleteField()
+                 });
+             } catch (error) {
+                 console.error("Error removing item from cart:", error);
+                 showModal("Error", `Could not remove item: ${error.message}`, false, true);
+             }
+        };
+
+        const placeOrder = async () => {
+             if (!isAuthReady || !userId) return;
+
+             const itemsArray = Object.values(cartData);
+             if (itemsArray.length === 0) {
+                 showModal("Oops!", "Your cart is empty. Nothing to order!", false, true);
+                 return;
+             }
+
+             showModal("Processing Order", "Your order is being sent to the kitchen...", true);
+
+             try {
+                 // Orders are stored in a public collection
+                 const orderDocRef = collection(db, `/artifacts/${appId}/public/data/orders`);
+                 const total = calculateTotal().total;
+
+                 await addDoc(orderDocRef, {
+                     userId: userId, // Include userId for tracking
+                     items: itemsArray,
+                     totalAmount: total,
+                     deliveryFee: 50,
+                     orderDate: new Date().toISOString(),
+                     status: 'Pending'
+                 });
+
+                 // Clear the user's cart after successful order
+                 const cartDocRef = doc(db, cartCollectionPath(), 'user_cart_data');
+                 // Reset cart in Firestore to an empty object
+                 await setDoc(cartDocRef, { items: {} }, { merge: false });
+
+                 showModal("Order Placed!", `Your order for ₹${total.toFixed(2)} has been successfully placed. Your unique User ID is ${userId}. Thank you!`, false, true);
+
+             } catch (error) {
+                 console.error("Error placing order:", error);
+                 showModal("Order Failed", `There was an error placing your order: ${error.message}`, false, true);
+             }
+        };
+
+
+        // --- RENDERING LOGIC ---
+
+        const calculateTotal = () => {
+            const itemsArray = Object.values(cartData);
+            const subtotal = itemsArray.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const deliveryFee = subtotal > 0 ? 50 : 0;
+            const total = subtotal + deliveryFee;
+            return { subtotal, deliveryFee, total };
+        };
+
+        const renderCart = () => {
+            const cartList = document.getElementById('cart-items-list');
+            const cartItemCount = document.getElementById('cart-item-count');
+            const placeOrderBtn = document.getElementById('place-order-btn');
+            const itemsArray = Object.values(cartData);
+
+            // Calculate total items
+            const totalItems = itemsArray.reduce((sum, item) => sum + item.quantity, 0);
+
+            // Hide badge if cart is empty
+            cartItemCount.textContent = totalItems;
+            if (totalItems > 0) {
+                cartItemCount.classList.remove('hidden');
+            } else {
+                cartItemCount.classList.add('hidden');
+            }
+
+            if (itemsArray.length === 0) {
+                cartList.innerHTML = '<p class="text-text-muted text-lg">Your cart is empty. Start adding some delicious food!</p>';
+                placeOrderBtn.disabled = true;
+            } else {
+                placeOrderBtn.disabled = false;
+                cartList.innerHTML = itemsArray.map(item => `
+                    <div class="flex items-center space-x-4 p-4 bg-background rounded-lg shadow-inner border border-gray-800">
+                        <!-- Using onerror to provide a fallback placeholder for images -->
+                        <img src="${item.img}" class="w-20 h-20 object-cover rounded-lg" alt="${item.name}" onerror="this.onerror=null; this.src='https://placehold.co/80x80/1a1a1a/f3f4f6?text=Food';">
+                        <div class="flex-grow">
+                            <h4 class="text-xl font-semibold">${item.name}</h4>
+                            <p class="text-primary font-medium">₹${item.price.toFixed(2)}</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="updateCartItemQuantity('${item.id}', -1)" class="w-8 h-8 rounded-full bg-gray-700 text-white flex items-center justify-center hover:bg-gray-600 transition">
+                                <i data-lucide="minus" class="w-4 h-4"></i>
+                            </button>
+                            <span class="text-lg font-bold w-6 text-center">${item.quantity}</span>
+                            <button onclick="updateCartItemQuantity('${item.id}', 1)" class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center hover:bg-secondary transition">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <button onclick="removeItemFromCart('${item.id}')" class="text-red-500 hover:text-red-400 transition ml-4">
+                            <i data-lucide="trash-2" class="w-6 h-6"></i>
+                        </button>
+                    </div>
+                `).join('');
+                lucide.createIcons();
+            }
+
+            // Update summary
+            const { subtotal, deliveryFee, total } = calculateTotal();
+            document.getElementById('cart-subtotal').textContent = `₹${subtotal.toFixed(2)}`;
+            document.getElementById('cart-delivery-fee').textContent = `₹${deliveryFee.toFixed(2)}`;
+            document.getElementById('cart-total').textContent = `₹${total.toFixed(2)}`;
+        };
+
+        const renderMenu = () => {
+            const menuContainer = document.getElementById('menu-container');
+
+            menuContainer.innerHTML = FULL_MENU_DATA.map(category => `
+                <div class="bg-card-bg p-6 rounded-xl shadow-2xl border border-gray-800">
+                    <h3 class="text-3xl font-bold text-primary mb-6 border-b border-gray-700 pb-3">${category.category}</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        ${category.items.map(item => `
+                            <div class="flex flex-col space-y-3 p-4 bg-background rounded-lg shadow-inner transition hover:shadow-xl hover:ring-2 ring-primary">
+                                <!-- Using onerror to provide a fallback placeholder for images -->
+                                <img src="${item.img}" class="h-40 object-cover w-full rounded-md border border-gray-700" alt="${item.name}" onerror="this.onerror=null; this.src='${PLACEHOLDER_ERROR_TEXT}';">
+                                <div class="flex justify-between items-start">
+                                    <h4 class="text-xl font-bold">${item.name}</h4>
+                                    <span class="text-xl font-bold text-primary">₹${item.price.toFixed(2)}</span>
+                                </div>
+                                <p class="text-text-muted text-sm flex-grow">${item.description}</p>
+                                <button onclick="addToCart({id: '${item.id}', name: '${item.name}', price: ${item.price}, img: '${item.img}'})" class="w-full btn-primary py-2 text-sm mt-2">
+                                    <i data-lucide="shopping-cart" class="w-4 h-4 inline mr-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        };
+
+        // --- PAGE NAVIGATION ---
+
+        const changePage = (pageId) => {
+            // Hide all page contents
+            document.querySelectorAll('.page-content').forEach(section => {
+                section.classList.add('hidden');
+            });
+
+            // Show the requested page content
+            const targetSection = document.getElementById(`page-${pageId}`);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+                targetSection.classList.add('block');
+            }
+
+            // Update active state in nav menu
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('text-primary', 'font-bold', 'bg-card-bg');
+                link.classList.add('text-text-light');
+            });
+            const activeLink = document.querySelector(`[data-page="${pageId}"]`);
+            // Check if the link exists before trying to manipulate its classes
+            if (activeLink) {
+                activeLink.classList.add('text-primary', 'font-bold', 'bg-card-bg');
+                activeLink.classList.remove('text-text-light');
+            }
+
+            // Update URL hash for sharing/bookmarking
+            window.location.hash = pageId;
+
+            // Scroll to top of the main content area for a "page change" feel
+            document.querySelector('main').scrollIntoView({ behavior: 'smooth' });
+        };
+
+        const handleHashChange = () => {
+            const hash = window.location.hash.substring(1) || 'home';
+            changePage(hash);
+        };
+
+        // --- RESERVATION DUMMY FUNCTION ---
+        const submitReservation = () => {
+            const name = document.getElementById('res-name').value;
+            const date = document.getElementById('res-date').value;
+            const time = document.getElementById('res-time').value;
+            const messageEl = document.getElementById('reservation-message');
+
+            if (!name || !date || !time) {
+                messageEl.textContent = "Please ensure all required fields are filled.";
+                messageEl.className = 'text-center pt-4 text-red-500';
+                return;
+            }
+
+            messageEl.textContent = `Success! Thank you, ${name}, your reservation request is confirmed for ${date} at ${time}.`;
+            messageEl.className = 'text-center pt-4 text-green-500';
+
+            // Clear form (simulating successful submission)
+            document.getElementById('res-name').value = '';
+            document.getElementById('res-date').value = '';
+            document.getElementById('res-time').value = '';
+            document.getElementById('res-guests').value = '1';
+        };
+
+        // --- INITIALIZATION ---
+        window.onload = () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            lucide.createIcons();
+
+            // Expose public functions (required for onclick handlers in the HTML)
+            window.changePage = changePage;
+            window.addToCart = addToCart;
+            window.updateCartItemQuantity = updateCartItemQuantity;
+            window.removeItemFromCart = removeItemFromCart;
+            window.placeOrder = placeOrder;
+            window.submitReservation = submitReservation;
+            window.showModal = showModal;
+            window.hideModal = hideModal;
+
+            // Render static parts
+            renderMenu();
+            handleHashChange(); // Navigate to initial page based on URL hash or default to 'home'
+
+            // Set up event listener for hash changes
+            window.addEventListener('hashchange', handleHashChange);
+
+            // Initialize Firebase and start real-time cart listening
+            setupFirebase();
+        };
+    </script>
+</body>
+</html>
